@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Nawab's Table | Premium Dining Experience{% endblock %}</title>
+  <meta name="description" content="{% block desc %}Nawab's Table: প্রিমিয়াম ফাইন ডাইনিং। অনলাইনে টেবিল বুক করুন, মেনু দেখুন, অর্ডার করুন।{% endblock %}">
+  <meta property="og:title" content="Nawab's Table">
+  <meta property="og:type" content="restaurant">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Inter:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Nawab's Table","servesCuisine":"Bangladeshi, Continental","priceRange":"৳৳৳"}
+  </script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a href="/" class="logo">Nawab's <span>Table</span></a>
+    <nav class="links" id="links">
+      <a href="/#about">About</a>
+      <a href="/#dishes">Menu</a>
+      <a href="/#reviews">Reviews</a>
+      <a href="/#contact">Contact</a>
+      <a href="/reserve/" class="btn btn-gold small">Book a Table</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer" id="contact">
+    <div class="container foot-grid">
+      <div><a href="/" class="logo">Nawab's <span>Table</span></a>
+        <p>প্রতিটি খাবারে ঐতিহ্য আর আভিজাত্যের ছোঁয়া।</p></div>
+      <div><h4>Contact</h4><p>📍 House 12, Road 5, Cumilla</p><p>📞 +880 1700-000000</p><p>✉️ hello@nawabstable.com</p></div>
+      <div><h4>Opening Hours</h4><p>শনি - বৃহস্পতি: 12pm - 11pm</p><p>শুক্রবার: 2pm - 11pm</p></div>
+    </div>
+    <p class="copy">© 2026 Nawab's Table. All rights reserved.</p>
+  </footer>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

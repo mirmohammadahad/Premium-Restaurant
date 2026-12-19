@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg" data-bg="{{ hero_img }}"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <p class="eyebrow reveal">★ Premium Fine Dining ★</p>
+    <h1 class="hero-title">
+      <span class="line"><span>স্বাদের আভিজাত্যে</span></span>
+      <span class="line"><span>হারিয়ে যান</span></span>
+    </h1>
+    <p class="hero-sub reveal" data-delay="4">ঐতিহ্যবাহী রেসিপি, আধুনিক পরিবেশন। প্রতিটি মুহূর্ত হোক স্মরণীয়।</p>
+    <div class="hero-btns reveal" data-delay="5">
+      <a href="/reserve/" class="btn btn-gold">Reserve a Table</a>
+      <a href="/menu/" class="btn btn-ghost">Order Online</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="track">
+    <span>Kacchi Biryani</span><b>✦</b><span>Smoked Steak</span><b>✦</b><span>Fresh Salads</span><b>✦</b><span>Signature Desserts</span><b>✦</b><span>Live Grill</span><b>✦</b>
+    <span>Kacchi Biryani</span><b>✦</b><span>Smoked Steak</span><b>✦</b><span>Fresh Salads</span><b>✦</b><span>Signature Desserts</span><b>✦</b><span>Live Grill</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section container about" id="about">
+  <div class="about-img reveal-left">
+    <img src="{{ about_img }}" alt="Nawab's Table interior" loading="lazy">
+    <div class="badge-float">১০+ বছরের<br>অভিজ্ঞতা</div>
+  </div>
+  <div class="reveal-right">
+    <p class="eyebrow">Our Story</p>
+    <h2 class="title">যেখানে প্রতিটি খাবার<br>একটি গল্প বলে</h2>
+    <p class="muted">আমাদের শেফরা সেরা উপকরণ বেছে নিয়ে প্রতিদিন তাজা খাবার রান্না করেন। পারিবারিক ডিনার থেকে বিশেষ উৎসব, সবকিছুর জন্য আমাদের আছে নিখুঁত আয়োজন।</p>
+    <div class="stats">
+      <div><b class="count" data-to="10">0</b><small>বছর</small></div>
+      <div><b class="count" data-to="50">0</b><small>+ আইটেম</small></div>
+      <div><b class="count" data-to="12000">0</b><small>+ সন্তুষ্ট গ্রাহক</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- DISHES -->
+<section class="section dishes" id="dishes">
+  <div class="container">
+    <div class="center reveal">
+      <p class="eyebrow">Signature Dishes</p>
+      <h2 class="title">আমাদের সেরা আকর্ষণ</h2>
+    </div>
+    <div class="grid">
+      {% for d in dishes %}
+      <article class="card reveal" data-delay="{{ forloop.counter0 }}">
+        <div class="card-img"><img src="{{ d.img }}" alt="{{ d.name }}" loading="lazy"></div>
+        <div class="card-body">
+          <h3>{{ d.name }}</h3>
+          <p>{{ d.desc }}</p>
+          <div class="card-foot">
+            <span class="price">৳{{ d.price }}</span>
+            <a href="/menu/" class="add">+ Add</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="center reveal"><a href="/menu/" class="btn btn-ghost">পুরো মেনু দেখুন</a></div>
+  </div>
+</section>
+
+<!-- RESERVATION CTA -->
+<section class="cta">
+  <div class="container center reveal">
+    <h2 class="title">আজই আপনার টেবিল বুক করুন</h2>
+    <p>মাত্র ৩০ সেকেন্ডে অনলাইনে রিজার্ভেশন নিশ্চিত করুন।</p>
+    <a href="/reserve/" class="btn btn-dark">Book Now</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section container" id="reviews">
+  <div class="center reveal">
+    <p class="eyebrow">Testimonials</p>
+    <h2 class="title">গ্রাহকরা যা বলেন</h2>
+  </div>
+  <div class="grid three">
+    {% for r in reviews %}
+    <div class="review reveal" data-delay="{{ forloop.counter0 }}">
+      <div class="stars">★★★★★</div>
+      <p>"{{ r.text }}"</p>
+      <h4>{{ r.name }}</h4>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
