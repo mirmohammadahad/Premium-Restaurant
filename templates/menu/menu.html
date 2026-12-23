@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Menu | Nawab's Table{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container center">
+    <p class="eyebrow">Our Menu</p>
+    <h1 class="title">আমাদের মেনু</h1>
+    <div class="menu-search">
+      <input type="text" id="menuSearch" placeholder="🔍 খাবার খুঁজুন...">
+    </div>
+  </div>
+</section>
+
+<section class="container menu-wrap">
+  {% if categories %}
+  <div class="menu-tabs" id="menuTabs">
+    <button class="tab active" data-cat="all">সব</button>
+    {% for c in categories %}
+    <button class="tab" data-cat="{{ c.id }}">{{ c.icon }} {{ c.name }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    {% for c in categories %}
+      {% for item in c.items.all %}
+      <article class="m-card {% if not item.is_available %}sold{% endif %}" data-cat="{{ c.id }}" data-name="{{ item.name|lower }} {{ item.description|lower }}">
+        <div class="m-img">
+          <img src="{{ item.photo }}" alt="{{ item.name }}" loading="lazy">
+          <div class="badges">
+            {% if item.discount_percent %}<span class="badge off">{{ item.discount_percent }}% OFF</span>{% endif %}
+            {% if item.is_veg %}<span class="badge veg">🌱 Veg</span>{% endif %}
+            {% if item.is_spicy %}<span class="badge spicy">🌶️ Spicy</span>{% endif %}
+          </div>
+        </div>
+        <div class="m-body">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+          <div class="m-foot">
+            <span class="price">৳{{ item.price }}{% if item.old_price %}<s>৳{{ item.old_price }}</s>{% endif %}</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    {% endfor %}
+  </div>
+
+  <p class="menu-empty" id="menuEmpty" hidden>😕 কোনো খাবার পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p>
+
+  {% else %}
+  <p class="menu-empty">মেনু শীঘ্রই আসছে... 🍽️</p>
+  {% endif %}
+</section>
+
+{% endblock %}

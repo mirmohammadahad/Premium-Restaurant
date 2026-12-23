@@ -1,0 +1,16 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<div class="welcome">
+  <h1>👋 স্বাগতম, {{ user.get_username }}!</h1>
+  <p>এখান থেকে আপনি নিজেই খাবারের মেনু, দাম, ছবি আর রিভিউ আপডেট করতে পারবেন।</p>
+  <div class="quick">
+    <a href="{% url 'admin:menu_menuitem_add' %}">➕ নতুন খাবার যোগ করুন</a>
+    <a href="{% url 'admin:menu_menuitem_changelist' %}">🍛 সব খাবার ও দাম</a>
+    <a href="{% url 'admin:menu_category_changelist' %}">📂 ক্যাটাগরি</a>
+    <a href="{% url 'admin:reviews_review_changelist' %}?is_approved__exact=0">⭐ অপেক্ষমাণ রিভিউ</a>
+    <a href="/" target="_blank">🌐 ওয়েবসাইট দেখুন</a>
+  </div>
+</div>
+{{ block.super }}
+{% endblock %}

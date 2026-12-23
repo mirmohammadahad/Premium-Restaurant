@@ -62,3 +62,31 @@ const counterIO = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.6 });
 document.querySelectorAll('.count').forEach(el => counterIO.observe(el));
+// Menu filter + search
+const menuGrid = document.getElementById('menuGrid');
+if (menuGrid) {
+  const cards = [...menuGrid.querySelectorAll('.m-card')];
+  const tabs = document.querySelectorAll('#menuTabs .tab');
+  const search = document.getElementById('menuSearch');
+  const empty = document.getElementById('menuEmpty');
+  let activeCat = 'all';
+
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const ok = (activeCat === 'all' || c.dataset.cat === activeCat) && c.dataset.name.includes(q);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown !== 0;
+  };
+
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    activeCat = t.dataset.cat;
+    apply();
+  }));
+  search.addEventListener('input', apply);
+}
